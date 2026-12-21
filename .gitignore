@@ -1,0 +1,12 @@
+*.iml
+.gradle/
+local.properties
+/build/
+/app/build/
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+# Pose model binary — download with scripts/download-model.sh
+app/src/main/assets/pose_landmarker_full.task
