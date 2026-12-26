@@ -2,44 +2,56 @@
 
 # 🏋️ Push-Up Coach
 
-**Your camera counts your push-ups. Your form gets corrected by voice.**
+### Your camera counts. Your coach corrects. You just push.
 
-A native Android app that tracks your body in real time, counts clean reps,
-corrects your form, and keeps your full training report — all on-device.
+A native Android app that watches your push-up form through the camera,
+counts only clean reps, and corrects you by voice — **fully on-device, no account, no cloud.**
 
+[![Download APK](https://img.shields.io/badge/⬇️_Download_APK-V1.0_Pre--release-F97316?style=for-the-badge)](https://github.com/ankitkumartakhar02/push-up-coach/releases/tag/V1.0)
 [![Android](https://img.shields.io/badge/Android-8.0%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://github.com/ankitkumartakhar02/push-up-coach/releases)
-[![Release](https://img.shields.io/badge/Release-V1.0%20Pre--release-orange?style=for-the-badge)](https://github.com/ankitkumartakhar02/push-up-coach/releases/tag/V1.0)
-[![Kotlin](https://img.shields.io/badge/Kotlin-Native-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)](#-tech-stack)
-[![MediaPipe](https://img.shields.io/badge/MediaPipe-Pose%20Tracking-00897B?style=for-the-badge)](#-tech-stack)
-
-[**⬇️ Download Push-Up Coach APK**](https://github.com/ankitkumartakhar02/push-up-coach/releases/tag/V1.0)
+[![Kotlin](https://img.shields.io/badge/Kotlin-Native-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)](#-built-with)
+[![MediaPipe](https://img.shields.io/badge/MediaPipe-33--Point_Pose-00897B?style=for-the-badge)](#-built-with)
 
 </div>
 
 ---
 
+## Why it exists
+
+Counting your own reps while holding form is hard. A normal counter app just adds numbers —
+it cannot see a half rep, sagging hips, or flared elbows. Push-Up Coach **sees** your body
+and coaches every rep like a trainer standing next to you.
+
+## How a set works
+
+| 1️⃣ Set up | 2️⃣ Train | 3️⃣ Review |
+|:---:|:---:|:---:|
+| Phone placed so your full body is visible; app checks distance and light, then 3-2-1 countdown. | Skeleton overlay tracks 33 body points live. Voice counts reps and corrects form in Hinglish/English. | Full report: clean %, best set, streak, charts, history and set recording playback. |
+
 ## ✨ Features
 
-- 📷 **Full-screen front camera** with setup check (full body, distance, light) and 3-2-1 countdown
-- 🦴 **33 body landmarks tracked per frame** with skeleton overlay, fully on-device
-- 🔢 **Smart rep counting** from elbow angle and body line — clean reps, half reps, form score, big live counter
-- 🗣️ **Voice coach** (Hinglish / English) — rep counts and form corrections: hips sagging/piking, elbows flaring, depth, tempo
-- 🎥 **Set recording** with in-app playback, share/download, and history
-- 👥 **Profiles** for different people, with daily targets
-- 📊 **Full report** — today / week / all-time, best set, streak, clean %, reps/min, leaderboard, 14-day and 8-week charts, CSV export
-- 🔒 **Private by design** — all data stays on your phone, no account, no cloud
+| Feature | Detail |
+|---|---|
+| 📷 **Live pose tracking** | 33 body landmarks per frame, skeleton overlay, on-device MediaPipe |
+| 🔢 **Honest counting** | Elbow angle + body line decide clean reps vs half reps, with form score |
+| 🗣️ **Voice coach** | Rep counts plus corrections: hips sagging/piking, elbows flaring, depth, tempo |
+| 🎥 **Set recording** | Record, play back, share/download, history |
+| 👥 **Profiles & targets** | Different people, daily goals |
+| 📊 **Full report** | Today/week/all-time, best set, streak, reps/min, leaderboard, 14-day & 8-week charts, CSV export |
+| 🔒 **Private by design** | Everything stays on your phone |
 
-## ⬇️ Installation
+## ⬇️ Install
 
-1. Download the APK from the [V1.0 pre-release](https://github.com/ankitkumartakhar02/push-up-coach/releases/tag/V1.0).
-2. Open it on an Android 8.0+ phone and allow **Install unknown apps** if asked.
-3. Allow camera permission, place the phone so your full body is visible, and tap **START**.
+1. Download the APK from the [**V1.0 pre-release**](https://github.com/ankitkumartakhar02/push-up-coach/releases/tag/V1.0).
+2. Open it on an Android 8.0+ phone; allow **Install unknown apps** if asked.
+3. Allow camera, place the phone for full-body view, tap **START**.
 
-## ⚠️ Known issue
+## ⚠️ Honest status
 
-This is a **pre-release**. Rep counting can occasionally count movement when you are not doing push-ups. A counting fix is planned — please share your feedback in Issues.
+This is a **pre-release**. Counting can occasionally register movement when you are not
+doing push-ups — a counting fix is planned. Feedback in [Issues](https://github.com/ankitkumartakhar02/push-up-coach/issues) helps.
 
-## 🛠️ Tech Stack
+## 🛠️ Built with
 
 | Layer | Technology |
 |---|---|
@@ -48,20 +60,20 @@ This is a **pre-release**. Rep counting can occasionally count movement when you
 | Camera | CameraX |
 | Min Android | 8.0 (API 26) |
 
-## 📁 Project Structure
+## 📁 Project structure
 
 ```
-app/src/main/java/com/ankit/pushupcoach/   # App code: tracking, counting, voice, report
+app/src/main/java/com/ankit/pushupcoach/   # Tracking, counting, voice, report
 app/src/main/res/                          # Layouts, drawables, themes
-scripts/download-model.sh                  # Downloads the pose model before building
+scripts/download-model.sh                  # Fetches the pose model before building
 ```
 
 ## 🔨 Build from source
 
-Requirements: JDK 17, Android SDK (API 34), Android 8.0+ device.
-The pose model is a binary asset and is not stored in this repository — run `scripts/download-model.sh` before building.
+JDK 17 + Android SDK (API 34) + Android 8.0+ device.
+The pose model is a binary asset kept out of git — run `scripts/download-model.sh` first.
 
-## 👨‍💻 Author
+---
 
-**Ankit Kumar** — B.Tech CSE, Government Engineering College Bharatpur
-[GitHub](https://github.com/ankitkumartakhar02) · [Portfolio](https://ankit-portfolio-brown.vercel.app)
+<div align="center"><b>Ankit Kumar</b> · B.Tech CSE, Government Engineering College Bharatpur<br/>
+<a href="https://github.com/ankitkumartakhar02">GitHub</a> · <a href="https://ankit-portfolio-brown.vercel.app">Portfolio</a></div>
